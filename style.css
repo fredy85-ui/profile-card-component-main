@@ -1,0 +1,141 @@
+:root {
+  /* 🎨 Colors */
+  --clr-blue-600: hsl(185, 75%, 39%);
+  --clr-navy-950: hsl(229, 23%, 23%);
+  --clr-gray-500: hsl(227, 10%, 46%);
+  --clr-gray-100: hsl(225, 10%, 92%);
+
+  /* ✍️ Typography */
+  --font-size-body: 18px;
+  --ff-body: "Kumbh Sans", sans-serif;
+
+  /* 📏 Spacing */
+  --padding: ;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  font-size: 62.5%;
+  overflow: clip;
+}
+
+body {
+  font-family: var(--ff-body);
+  overflow: hidden;
+  font-size: var(--font-size-body);
+}
+
+.container {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100dvh;
+  position: relative;
+  background-color: var(--clr-blue-600);
+  z-index: -1;
+}
+.container::after {
+  content: "";
+  position: absolute;
+  background: url(images/bg-pattern-bottom.svg) no-repeat;
+  width: 100vw;
+  height: 100dvh;
+  background-size: cover;
+  bottom: 0;
+  right: 0;
+  z-index: 0;
+  transform: translate(50%, 50%);
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  width: 100vw;
+  height: 100dvh;
+  background: url(images/bg-pattern-top.svg) no-repeat;
+  background-size: cover;
+  z-index: 0;
+  transform: rotate(180deg);
+  top: -50dvh;
+  left: -50vw;
+}
+.ola {
+  position: absolute;
+  width: 1px;
+  height: 100dvh;
+  background-color: red;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  border-radius: 1rem;
+  overflow: hidden;
+  background-color: white;
+  position: relative;
+  z-index: 1;
+}
+
+.tarjeta__hero {
+  display: flex;
+}
+
+.tarjeta__body {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding-block-end: 2.5rem;
+}
+
+.tarjeta__body-profile {
+  position: absolute;
+  border-radius: 50%;
+  width: 10rem;
+  height: 10rem;
+  border: 0.4rem solid var(--clr-gray-100);
+  top: -5rem;
+}
+.tarjeta__body-name {
+  margin-block-start: 7.5rem;
+  color: var(--clr-navy-950);
+  display: flex;
+  gap: 1rem;
+}
+.tarjeta__body-name span {
+  color: var(--clr-gray-500);
+  font-weight: 400;
+}
+.tarjeta__body-ubi {
+  color: var(--clr-gray-500);
+}
+
+.tarjeta__footer {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding: 3rem;
+  border-top: 0.1rem solid var(--clr-gray-100);
+}
+
+.tarjeta__footer-estadisticas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.estadisticas__valor {
+  font-size: 1.5em;
+  font-weight: 700;
+  color: var(--clr-navy-950);
+}
+
+.estadisticas__name {
+  font-size: 0.8em;
+  color: var(--clr-gray-500);
+}
